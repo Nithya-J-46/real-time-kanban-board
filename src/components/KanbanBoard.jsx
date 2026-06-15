@@ -27,7 +27,8 @@ function KanbanBoard() {
     setSocketStatus("syncing");
     
     // Connect to WebSocket server
-    const socket = io("http://localhost:5000", {
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+    const socket = io(backendUrl, {
       reconnectionAttempts: 5,
       timeout: 10000
     });

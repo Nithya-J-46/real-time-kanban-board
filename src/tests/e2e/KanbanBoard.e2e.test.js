@@ -49,7 +49,8 @@ test.describe("Kanban Board E2E Tests", () => {
   
   test.beforeEach(async ({ page }) => {
     // Reset server tasks
-    await page.request.post("http://localhost:5000/api/reset");
+    const backendUrl = process.env.VITE_BACKEND_URL || "http://localhost:5000";
+    await page.request.post(`${backendUrl}/api/reset`);
     // Open the app
     await page.goto("/");
     // Wait for initial sync loading to clear

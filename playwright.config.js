@@ -24,7 +24,10 @@ export default defineConfig({
   webServer: {
     command: "npm run build && npm run preview", // Command to start your server
     port: 3000, // Port your app runs on
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 60 * 60 * 1000, // Wait time for server start in milliseconds
+    env: {
+      VITE_BACKEND_URL: "http://localhost:5000"
+    }
   },
 });
